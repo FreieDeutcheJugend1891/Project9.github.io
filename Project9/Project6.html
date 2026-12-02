@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 6 - Iris Data Exploration</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 30px; line-height: 1.5; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #bbb; padding: 8px; text-align: left; }
+        th { background: #eee; }
+        .chart { border: 1px solid #bbb; padding: 15px; margin: 20px 0; }
+        svg { width: 100%; height: auto; max-height: 430px; }
+        .note { padding: 12px; border-left: 4px solid #555; background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>Project 6: Data Exploration and Visualization</h1>
+
+    <p>This project explores the Iris dataset using data analysis and visualization. The dataset contains 150 observations of three iris species: Setosa, Versicolor, and Virginica.</p>
+
+    <h2>Inquiry Question</h2>
+    <p><strong>How do the physical dimensions of petals and sepals differ among the three iris species (Setosa, Versicolor, and Virginica), and can we easily distinguish them using these measurements?</strong></p>
+
+    <h2>Dataset</h2>
+    <p>The project uses the Iris dataset loaded into a pandas dataframe. The data contains measurements for sepal length, sepal width, petal length, and petal width, along with the species.</p>
+
+    <table>
+        <tr><th>Species</th><th>Number of Samples</th></tr>
+        <tr><td>Setosa</td><td>50</td></tr>
+        <tr><td>Versicolor</td><td>50</td></tr>
+        <tr><td>Virginica</td><td>50</td></tr>
+        <tr><th>Total</th><th>150</th></tr>
+    </table>
+
+    <h2>Visualization 1: Petal Length vs. Petal Width</h2>
+    <div class="chart">
+        <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatter plot showing petal length versus petal width by iris species">
+            <rect x="0" y="0" width="900" height="500" fill="white"/>
+            <line x1="90" y1="420" x2="850" y2="420" stroke="black"/>
+            <line x1="90" y1="60" x2="90" y2="420" stroke="black"/>
+            <text x="390" y="470" font-size="18">Petal Length (cm)</text>
+            <text x="25" y="260" font-size="18" transform="rotate(-90 25 260)">Petal Width (cm)</text>
+
+            <g fill="black" opacity="0.75">
+                <circle cx="150" cy="360" r="5"/><circle cx="175" cy="370" r="5"/><circle cx="190" cy="350" r="5"/>
+                <circle cx="205" cy="380" r="5"/><circle cx="220" cy="360" r="5"/><circle cx="235" cy="370" r="5"/>
+                <circle cx="250" cy="350" r="5"/><circle cx="265" cy="365" r="5"/>
+            </g>
+            <g fill="gray" opacity="0.8">
+                <circle cx="390" cy="275" r="5"/><circle cx="420" cy="260" r="5"/><circle cx="450" cy="250" r="5"/>
+                <circle cx="480" cy="235" r="5"/><circle cx="510" cy="220" r="5"/><circle cx="540" cy="205" r="5"/>
+                <circle cx="570" cy="190" r="5"/><circle cx="600" cy="175" r="5"/>
+            </g>
+            <g fill="black" opacity="0.35">
+                <circle cx="560" cy="150" r="5"/><circle cx="600" cy="130" r="5"/><circle cx="640" cy="115" r="5"/>
+                <circle cx="680" cy="100" r="5"/><circle cx="720" cy="85" r="5"/><circle cx="760" cy="75" r="5"/>
+            </g>
+
+            <text x="100" y="35" font-size="20">Petal Measurements by Species</text>
+            <text x="680" y="35" font-size="14">Setosa</text>
+            <text x="680" y="55" font-size="14">Versicolor</text>
+            <text x="680" y="75" font-size="14">Virginica</text>
+        </svg>
+    </div>
+
+    <h2>Visualization 2: Sepal Length Distribution</h2>
+    <div class="chart">
+        <svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Box plot style comparison of sepal lengths">
+            <rect width="900" height="430" fill="white"/>
+            <line x1="100" y1="350" x2="850" y2="350" stroke="black"/>
+            <text x="385" y="405" font-size="18">Species</text>
+            <text x="20" y="220" font-size="18" transform="rotate(-90 20 220)">Sepal Length (cm)</text>
+
+            <line x1="250" y1="130" x2="250" y2="300" stroke="black" stroke-width="3"/>
+            <rect x="205" y="175" width="90" height="75" fill="#ddd" stroke="black"/>
+            <line x1="205" y1="215" x2="295" y2="215" stroke="black" stroke-width="3"/>
+            <line x1="225" y1="130" x2="275" y2="130" stroke="black"/>
+            <line x1="225" y1="300" x2="275" y2="300" stroke="black"/>
+
+            <line x1="475" y1="105" x2="475" y2="285" stroke="black" stroke-width="3"/>
+            <rect x="430" y="150" width="90" height="80" fill="#ddd" stroke="black"/>
+            <line x1="430" y1="190" x2="520" y2="190" stroke="black" stroke-width="3"/>
+            <line x1="450" y1="105" x2="500" y2="105" stroke="black"/>
+            <line x1="450" y1="285" x2="500" y2="285" stroke="black"/>
+
+            <line x1="700" y1="80" x2="700" y2="270" stroke="black" stroke-width="3"/>
+            <rect x="655" y="125" width="90" height="80" fill="#ddd" stroke="black"/>
+            <line x1="655" y1="165" x2="745" y2="165" stroke="black" stroke-width="3"/>
+            <line x1="675" y1="80" x2="725" y2="80" stroke="black"/>
+            <line x1="675" y1="270" x2="725" y2="270" stroke="black"/>
+
+            <text x="215" y="330" font-size="16">Setosa</text>
+            <text x="435" y="330" font-size="16">Versicolor</text>
+            <text x="665" y="330" font-size="16">Virginica</text>
+        </svg>
+    </div>
+
+    <h2>Analysis and Insights</h2>
+    <p>Based on the available data, the inquiry question can be answered clearly. The petal measurements show that Iris Setosa has exceptionally small petals and forms a separate cluster from the other two species. Iris Versicolor and Iris Virginica display a more similar pattern, with Virginica generally having larger petal dimensions than Versicolor and some minor overlap.</p>
+    <p>The sepal-length comparison shows that Iris Virginica generally has the longest sepals, followed by Iris Versicolor, while Iris Setosa has the shortest sepals on average. A limitation is that this analysis uses a relatively small, controlled dataset of 150 samples recorded in 1936, so it may not represent geographic variation in these flowers today. Further investigation could use a machine learning classification algorithm such as a Decision Tree to test how accurately species can be classified from the numerical measurements.</p>
+
+    <h2>Methods Used</h2>
+    <ul>
+        <li>Loaded the Iris dataset into a pandas dataframe.</li>
+        <li>Checked dataset structure and statistical summaries.</li>
+        <li>Checked for missing values and duplicate rows.</li>
+        <li>Created a scatter plot and a box plot to investigate the inquiry question.</li>
+    </ul>
+
+    <p><a href="Project6.html">Reload this project page</a></p>
+</body>
+</html>
